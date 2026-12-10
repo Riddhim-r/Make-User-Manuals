@@ -1,0 +1,7 @@
+---
+description: Project-wide agent rules (single source of truth is AGENTS.md)
+alwaysApply: true
+---
+
+Read and follow every rule in @AGENTS.md at the repository root. It is the single source of truth for this project.
+Don't add rules to this file. Edit AGENTS.md instead.

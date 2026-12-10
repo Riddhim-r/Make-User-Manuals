@@ -1,0 +1,132 @@
+{# Skeleton for one role's manual. Copy to WORK/src/<role>.html.j2 and replace every […].
+   Every page is a fixed A4 sheet ({% call u.page('…') %}); build.py auto-fits each page and warns
+   about overflow or sparse pages. h1 = chapter, h2 = section, h3 = sub-section (they become the bookmarks).
+   Each id used by u.toc()/u.task() must exist, or the build fails. #}
+{% import 'macros.html.j2' as u with context %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{ u.head() }}
+</head>
+<body class="[role-slug]">
+
+{# ---------------- COVER ---------------- #}
+<section class="page cover" id="cover">
+  <div class="band"></div>
+  <div class="inner">
+    <div class="word">{{ u.brand_mark() }}</div>
+    <div class="title">User Manual</div>
+    <div class="role">[Role]</div>
+    <div class="tag">[The app's own tagline or welcome line]</div>
+    <a class="start" href="#quick-start">Start here →</a>
+    <div class="chips">
+      <a class="chip" href="#ch-1">1 · [Chapter]</a><a class="chip" href="#faq">FAQ</a>
+    </div>
+  </div>
+  <div class="meta">
+    <div><b>Who this is for</b>[Who uses this role]</div>
+    <div><b>Prepared by</b>{{ prepared_by }}</div>
+    <div><b>Manual version</b>{{ version }} · {{ date }}</div>
+    <div><b>App version</b>{{ app_version }}</div>
+  </div>
+</section>
+
+{# ---------------- CONTENTS + TASK INDEX ---------------- #}
+{% call u.page('Contents') %}
+<div class="cols wide-left">
+  <div id="contents">
+    <h1>Contents</h1>
+    <div class="toc">
+      {{ u.toc('quick-start', 'Quick start', 'ch') }}
+      {{ u.toc('ch-1', '1 · [Chapter]', 'ch') }}
+      {{ u.toc('sec-1a', '[Section]') }}
+      {{ u.toc('faq', 'FAQ &amp; troubleshooting', 'ch') }}
+      {{ u.toc('quick-ref', 'Quick reference', 'ch') }}
+      {{ u.toc('glossary', 'Glossary', 'ch') }}
+    </div>
+  </div>
+  <div id="tasks">
+    <h2>I want to…</h2>
+    <div class="tasks">
+      {{ u.task('sec-1a', '[Most common task]') }}
+    </div>
+    {% call u.callout('tip', 'How to use this manual') %}
+      <p>Everything in blue is clickable, including the numbers on screenshots.</p>
+    {% endcall %}
+  </div>
+</div>
+{% endcall %}
+
+{# ---------------- QUICK START ---------------- #}
+{% call u.page('Quick start') %}
+<h1 id="quick-start">Quick start</h1>
+<p class="lead">[One or two sentences: what this role does in the app.]</p>
+<div class="cols">
+  <div>
+    <h2>[N] steps to [first success]</h2>
+    <ol class="steps">
+      <li>[Step, linking to its section: <a class="ul" href="#sec-1a">…</a>]</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Getting-started checklist</h2>
+    <ul class="checklist">
+      {{ u.check('chk_first', '[Something they can tick]') }}
+    </ul>
+  </div>
+</div>
+{% endcall %}
+
+{# ---------------- A CHAPTER PAGE ---------------- #}
+{% call u.page('1 · [Chapter]') %}
+<h1 id="ch-1"><span class="num">1</span> · [Chapter]</h1>
+<h2 id="sec-1a">[Section]</h2>
+{# Screenshot + legend: one description per marker in figures.json, in the same order.
+   Two-column layout:  <div class="cols wide-left"><div>{{ u.shot('name', 'Caption') }}</div><div>{{ u.legend('name', [...]) }}</div></div>
+   Full width:         {{ u.shot('name', 'Caption', '90%') }} {{ u.legend('name', [...], 'two') }}  #}
+<ol class="steps"><li>[Do this]</li><li>[Then this]. You'll see <em>"[the app's exact message]"</em>.</li></ol>
+{% call u.callout('good', 'Good to know') %}<p>[How this version actually behaves, with a workaround.]</p>{% endcall %}
+{% call u.callout('role', '[Higher role] only') %}<p>[Differences when roles are merged.]</p>{% endcall %}
+<p class="see">See also: <a href="#faq">FAQ</a></p>
+{% endcall %}
+
+{# ---------------- FAQ ---------------- #}
+{% call u.page('FAQ & troubleshooting') %}
+<h1 id="faq">FAQ &amp; troubleshooting</h1>
+<div class="cols">
+  <div><div class="card"><div class="h3">"[Exact error message]"</div><p>[What it means and what to do.]</p></div></div>
+  <div><div class="card"><div class="h3">[Common question]</div><p>[Answer.]</p></div></div>
+</div>
+{% endcall %}
+
+{# ---------------- QUICK REFERENCE + GLOSSARY ---------------- #}
+{% call u.page('Glossary') %}
+<h1 id="quick-ref">Quick reference</h1>
+<table class="t">
+  <tr><th>I want to…</th><th>Go to</th><th>Then click</th></tr>
+  <tr><td>[Task]</td><td><a href="#sec-1a">[Page]</a></td><td><code>[Button]</code></td></tr>
+</table>
+<h1 id="glossary" class="mt">Glossary</h1>
+<div class="cols">
+  <dl class="gloss"><dt>[Term]</dt><dd>[Meaning in this app.]</dd></dl>
+  <dl class="gloss"><dt>[Term]</dt><dd>[Meaning in this app.]</dd></dl>
+</div>
+{% endcall %}
+
+{# ---------------- BACK COVER ---------------- #}
+<section class="page cover back-cover">
+  <div class="band"></div>
+  <div class="inner">
+    <div class="word" style="font-size:44pt">{{ u.brand_mark() }}</div>
+    <a class="start" href="#cover">↑ Back to the cover</a>
+  </div>
+  <div class="meta">
+    <div><b>Prepared by</b>{{ prepared_by }}</div>
+    <div><b>Manual version</b>{{ version }} · {{ date }}</div>
+    <div><b>Describes</b>{{ app_version }}</div>
+    <div><b>Need help?</b>[Who to contact]</div>
+  </div>
+</section>
+
+</body>
+</html>

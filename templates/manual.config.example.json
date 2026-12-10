@@ -1,0 +1,19 @@
+{
+  "codebase": "C:/path/to/the/app",
+  "brand": "AppName",
+  "logo": null,
+  "prepared_by": "ASK THE USER EVERY TIME",
+  "version": "1.0",
+  "date": "Month YYYY",
+  "app_version": "AppName V1",
+  "manuals": [
+    {
+      "slug": "customer",
+      "template": "customer.html.j2",
+      "title": "AppName User Manual: Customer",
+      "subject": "One line on what this manual covers",
+      "keywords": ["AppName", "user manual", "customer"],
+      "publish": "C:/path/to/the/app/manuals/user-manual-customer.pdf"
+    }
+  ]
+}
