@@ -19,7 +19,7 @@ Rules:
 
 ## How to serve the PDFs
 
-Keep the PDFs in a non-public folder (e.g. `<codebase>/manuals/`) and serve each through a small route that:
+Keep the PDFs in `<codebase>/manuals/` (the same folder as `WORKLOG.md`). It must **not** be publicly served; serve each PDF through a small route that:
 1. checks access (public manual: no check; role manual: the app's own login and role guard)
 2. sends `Content-Type: application/pdf` and `Content-Disposition: inline; filename="<App> User Manual - <Role>.pdf"`
 
@@ -31,18 +31,18 @@ Keep the PDFs in a non-public folder (e.g. `<codebase>/manuals/`) and serve each
 | Django | `FileResponse(open(path, "rb"), content_type="application/pdf", as_attachment=False, filename="…")`, plus `@login_required` / `@user_passes_test` / permission mixins |
 | Express | `res.set("Content-Disposition", 'inline; filename="…"'); res.sendFile(path)`, plus the app's auth middleware |
 | Next.js | Route handler (`app/manual/route.ts`) returning `new Response(buffer, { headers: { "Content-Type": "application/pdf", "Content-Disposition": 'inline; filename="…"' } })`; check the session for role manuals |
-| React / Vite SPA with no backend | Only public manuals are possible: put them in `public/manuals/`. Note in WORKLOG.md that the download filename comes from the file name, so name the file nicely. Role manuals need a backend or the hosting platform's auth. |
+| React / Vite SPA with no backend | Only public manuals are possible, and the PDFs must sit in a public folder (e.g. `public/manuals/`). Anything next to them is public too, so **ask at Checkpoint 1 where WORKLOG.md should go** (it lists bugs). The download filename comes from the file name, so name the file nicely. Role manuals need a backend or the hosting platform's auth. |
 | Laravel | `return response()->file($path, ['Content-Type' => 'application/pdf', 'Content-Disposition' => 'inline; filename="…"']);` inside the auth/role middleware group |
 | ASP.NET Core | `return PhysicalFile(path, "application/pdf", "…", enableRangeProcessing: true);`. Set `Content-Disposition` to inline (or `File(...)` without a download name), plus `[Authorize(Roles = "...")]` |
 | Plain PHP | Check the session/role, then `header('Content-Type: application/pdf'); header('Content-Disposition: inline; filename="…"'); readfile($path);` |
 | WordPress | Footers often live in the database (widgets/menus), not code. Edit a child theme's `footer.php` if there is one; otherwise give the user click-by-click steps for wp-admin and log that. For role manuals, use a small plugin or template endpoint that checks `current_user_can()`. |
-| Static site | The public manual goes in the site's assets with a nice file name. Role manuals aren't possible without auth; flag it at Checkpoint 1. |
+| Static site | The public manual goes in the site's assets with a nice file name; ask where WORKLOG.md goes (not a public folder). Role manuals aren't possible without auth; flag it at Checkpoint 1. |
 
 ## Verify (in `verify_links.py`)
 
 For every role, and for a logged-out visitor:
 - can or can't open each manual URL (the expected status or redirect)
-- the PDF has no other public URL (e.g. `/static/...` or `/manuals/...` returns 404)
+- the PDF has no other public URL (e.g. `/static/...` or `/manuals/...` returns 404), and neither has `WORKLOG.md` (`/manuals/WORKLOG.md` returns 404)
 - each visible link opens in a new tab (`linkcheck.opens_in_new_tab`)
 - each download icon saves a real PDF with the nice name (`linkcheck.download`, in a fresh context)
 - pages never contain a link to a manual the role can't open

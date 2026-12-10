@@ -8,13 +8,13 @@ It's packaged two ways from the same instructions:
 
 ## What ends up where
 
-| In the app's codebase (committed on a `docs/user-manual` branch + PR) | In a work folder outside the codebase (`~/user-manual-work/<project>/`) |
+| In the app's codebase (committed on an `add-user-manuals` branch + PR) | In a work folder outside the codebase (`~/user-manual-work/<project>/`) |
 |---|---|
-| The PDFs (e.g. `manuals/user-manual-<role>.pdf`) | Templates, theme, fonts, screenshots |
+| **One folder, `manuals/`**: the PDFs (`user-manual-<role>.pdf`) and `WORKLOG.md` | Templates, theme, fonts, screenshots |
 | The link markup + small routes that serve the PDFs | Screenshot and link-check scripts |
-| `docs/user-manual/WORKLOG.md` | Built drafts, throwaway app copies, stubs |
+| | Built drafts, throwaway app copies, stubs |
 
-Nothing from this skill is ever added to the app's codebase.
+Nothing from this skill is ever added to the app's codebase. `manuals/` isn't publicly served (the routes send only the named PDFs), so the work log's bug list stays private.
 
 ## Install
 

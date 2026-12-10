@@ -5,7 +5,7 @@ Usage:
 
 The app must be running with the bundled seed database (instance/db.sqlite3).
 The script creates two fake student accounts through the app's own /register form
-(see the codebase's docs/user-manual/WORKLOG.md -> "Test accounts") and logs in with the seeded admin account.
+(see the codebase's manuals/WORKLOG.md -> "Test accounts") and logs in with the seeded admin account.
 Run it against a throwaway copy of the database: it adds users, scores and demo content.
 
 Output: src/screens/<figure>.jpg and src/screens/figures.json

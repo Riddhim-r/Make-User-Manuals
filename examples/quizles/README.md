@@ -1,6 +1,6 @@
 # Example: Quizles (Flask quiz app, 2 roles)
 
-The real project files behind the Quizles manuals ([Riddhim-r/Quizles](https://github.com/Riddhim-r/Quizles): see `manuals/` and `docs/user-manual/WORKLOG.md` there). Use them as a reference for what a finished WORK folder contains.
+The real project files behind the Quizles manuals ([Riddhim-r/Quizles](https://github.com/Riddhim-r/Quizles): see `manuals/` there: the PDFs and `WORKLOG.md`). Use them as a reference for what a finished WORK folder contains.
 
 | File | What it shows |
 |---|---|

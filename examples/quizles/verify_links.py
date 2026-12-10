@@ -45,6 +45,8 @@ r = requests.get(BASE + "/admin/manual", allow_redirects=False)
 check("logged-out visitor can't open the Quiz Master manual", r.status_code in (302, 401), f"{r.status_code} {r.headers.get('Location', '')}")
 check("Quiz Master PDF has no public URL", requests.get(BASE + "/manuals/user-manual-quiz-master.pdf").status_code == 404)
 check("Quiz Master PDF not under /static", requests.get(BASE + "/static/manuals/user-manual-quiz-master.pdf").status_code == 404)
+check("WORKLOG.md has no public URL", all(requests.get(BASE + u).status_code == 404
+      for u in ["/manuals/WORKLOG.md", "/static/manuals/WORKLOG.md", "/manual/WORKLOG.md"]))
 
 s = requests.Session()
 s.post(BASE + "/register", data=STUDENT)

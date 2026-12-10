@@ -1,13 +1,13 @@
 # User Manual: Work Log (<App name>)
 
-<!-- Lives in the codebase at docs/user-manual/WORKLOG.md. Write it AS YOU GO, not at the end.
-     It is the only manual-related document committed to the codebase. On a re-run, read it first. -->
+<!-- Lives in the codebase at manuals/WORKLOG.md, in the same folder as the PDFs. Write it AS YOU GO, not at the end.
+     It is the only manual-related document committed to the codebase. That folder is not publicly served. On a re-run, read it first. -->
 
 | | |
 |---|---|
 | Skill | `make-user-manuals` (not stored in this codebase) |
 | Repository / folder | `<owner/repo or path>`, base commit `<sha>` |
-| Branch | `docs/user-manual` |
+| Branch | `add-user-manuals` |
 | Prepared by | <answer from Checkpoint 1> |
 | Status | <current phase / complete> |
 

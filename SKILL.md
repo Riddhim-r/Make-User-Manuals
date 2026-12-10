@@ -20,12 +20,12 @@ You get a **codebase** (a GitHub repo or a folder on the computer). You produce 
 5. A **link to each manual is placed in the app** at an appropriate spot. Prefer the footer, next to the other links. If there's no footer, you choose the spot (see `references/link-placement.md`).
 6. Clicking the link opens the manual **in a new tab**.
 7. The manual is **downloadable**: put a download icon next to the link.
-8. A **`docs/user-manual/WORKLOG.md`** in the codebase documents what you inspected, what you decided and why, what you were unsure about, and the user's answers. Write it as you go (see `references/worklog-template.md`).
+8. A **`manuals/WORKLOG.md`** in the codebase, next to the PDFs, documents what you inspected, what you decided and why, what you were unsure about, and the user's answers. Write it as you go (see `references/worklog-template.md`).
 
 ## House rules (from the user's feedback; follow them every time)
 
 - **Ask every time who the manual is "Prepared by"** (a company, a person, or no credit line). Never reuse an earlier answer.
-- **The codebase only gets what the app needs:** the PDFs, the code for the links and the routes that serve the PDFs, and `WORKLOG.md`. **Never** put this skill's tooling or the manual's source (templates, CSS, screenshots, fonts, capture or check scripts, the agent itself) in the codebase. That all lives in the WORK folder.
+- **The codebase only gets what the app needs:** the PDFs, the code for the links and the routes that serve the PDFs, and `WORKLOG.md`. **The PDFs and WORKLOG.md live together in one folder, `<codebase>/manuals/`**, and nowhere else (no `docs/` folder). That folder must **not** be publicly served, because WORKLOG.md lists bugs, including security issues. The routes serve only the named PDFs. If the stack can only serve the PDFs from a public folder (e.g. a static site or an SPA with no backend), raise it at Checkpoint 1 and ask where WORKLOG.md should go. **Never** put this skill's tooling or the manual's source (templates, CSS, screenshots, fonts, capture or check scripts, the agent itself) in the codebase. That all lives in the WORK folder.
 - **Deliverables go into the repo** (branch, commit, push, PR), **not as chat attachments.** Show progress with short text and paths.
 - **App version on the cover = the app's name and version only** (e.g. "Quizles V1"). No commit hashes on the manual; record the base commit in WORKLOG.md instead.
 - **Screenshot markers are plain bold numbers. No circles or badges.**
@@ -62,11 +62,11 @@ Project scripts (`capture.py`, `verify_links.py`) find the skill's helpers throu
 
 At a checkpoint, **stop and wait for the user's answers.** If you're running as a subagent and can't ask, return the checkpoint report as your result; you'll be resumed with the answers. Never guess checkpoint answers.
 
-If the codebase already has `docs/user-manual/WORKLOG.md`, read it first. It's a re-run: keep the earlier answers and decisions unless the user changes them, and update the manuals instead of starting over.
+If the codebase already has `manuals/WORKLOG.md`, read it first. It's a re-run: keep the earlier answers and decisions unless the user changes them, and update the manuals instead of starting over.
 
 ### Phase 1: Inspect, then Checkpoint 1
 
-1. **Get the code.** For a GitHub repo, clone it. Create the branch `docs/user-manual` (add a suffix if it exists) before changing anything; never work on the default branch.
+1. **Get the code.** For a GitHub repo, clone it. Create the branch `add-user-manuals` (add a suffix if it exists) before changing anything; never work on the default branch.
 2. **Detect the stack.** Read the manifests, lockfiles, task runners, CI and README to find the install, run, seed, lint, test and build commands. Don't assume a framework.
 3. **Find the roles.** Look at auth middleware and guards, role enums, RBAC tables and migrations, seeds, policies, conditional UI and admin-only routes. Record each role's screens and actions with file:line evidence. Apply the merge rules.
 4. **Extract the look from the source:**
@@ -116,10 +116,11 @@ If the codebase already has `docs/user-manual/WORKLOG.md`, read it first. It's a
 
 ### Phase 3: Integrate, verify, deliver
 
-1. `python SKILL_DIR/scripts/build.py --work WORK --publish` copies the PDFs to their `publish` paths in the codebase (usually `<codebase>/manuals/`).
+1. `python SKILL_DIR/scripts/build.py --work WORK --publish` copies the PDFs to their `publish` paths: `<codebase>/manuals/`, the same folder as WORKLOG.md.
 2. Add the routes and link markup, following the app's own conventions (`references/link-placement.md`). Add no new dependencies.
 3. Write `WORK/verify_links.py` with `scripts/linkcheck.py` and run it against the running app. For **each role**, check:
    - which manuals that role can open, and that the others are refused
+   - `WORKLOG.md` (and every PDF) has no public URL, e.g. `/manuals/WORKLOG.md` returns 404
    - each link opens in a new tab (`target="_blank" rel="noopener noreferrer"`)
    - each download icon saves a real PDF with a readable name
    - no page shows a link that role mustn't see
