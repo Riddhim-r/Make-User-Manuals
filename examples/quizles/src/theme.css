@@ -1,0 +1,44 @@
+/* Quizles theme. Every value below comes from the Quizles templates (see the project's WORKLOG.md, D4-D6):
+   colours = most-used values in templates/**.html; shapes = the homepage/admin-home header bars,
+   "Manage ..." buttons and h1/h2 styles; fonts = Irish Grover (the only font the app loads) + Poppins/Inter. */
+@font-face{font-family:'Inter';font-style:italic;font-weight:700;src:url('fonts/Inter-italic-700.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url('fonts/Inter-normal-400.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;src:url('fonts/Inter-normal-400.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;src:url('fonts/Inter-normal-400.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Irish Grover';font-style:normal;font-weight:400;src:url('fonts/IrishGrover-normal-400.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:400;src:url('fonts/Poppins-italic-400.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:600;src:url('fonts/Poppins-italic-600.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;src:url('fonts/Poppins-normal-400.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;src:url('fonts/Poppins-normal-500.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;src:url('fonts/Poppins-normal-600.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;src:url('fonts/Poppins-normal-700.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+:root {
+  --bg: #EEFDFF;  --surface: #FFFFFF;
+  --primary: #2E6D76;  --primary-soft: #6EA4AD;  --primary-text: #2C6975;
+  --text: #1B444A;  --ink: #143C50;  --rule: #336B87;  --line: #B0C4C7;
+  --chip-bg: #E0E0E0;  --accent: #FFCC00;  --accent-ink: #000;  --danger: #FF4444;  --nav-ink: #000;
+  --tip-bg: #E8F7FC;
+  --font-display: 'Irish Grover', cursive;  --font-body: 'Poppins', sans-serif;  --font-ui: 'Inter', sans-serif;
+  --radius: 16px;  --radius-sm: 10px;
+  --border-strong: 2.5px solid #1B444A;  --figure-border: 4px solid #2E6D76;
+  --nav-border: 2.5px solid #000;  --nav-shadow: 0 4px 6px rgba(0,0,0,.1);
+  --shadow: 3px 3px 5px rgba(0,0,0,.15);
+  --h1-shadow: 2px 2px 5px rgba(0,0,0,.25);  --h1-weight: 400;
+  --h2-bg: rgba(255,255,255,.75);  --h2-shadow: 5px 5px 8px rgba(0,0,0,.15);  --h2-style: italic;  --h2-pad: .8mm 3.5mm;
+  --chip-style: italic;  --chip-transform: uppercase;
+}
+.cover .band { border-bottom: 3px solid #000; }
+.cover .word { font-size: 72pt; color: #000; text-shadow: 3px 3px 6px rgba(0,0,0,.2); }
+.cover .role { border-width: 4px; }
+.cover .start { border: 2px solid #000; }
+.tasks a, .journey a { border-width: 2.5px; }
+
+/* Quizles-only components */
+.anatomy .qn { font-family: 'Inter'; font-weight: 700; font-size: 11pt; text-align: center; margin: 1mm 0 3mm; color: var(--text); }
+.anatomy .part { padding: .6mm 2mm; border-radius: 6px; }
+.anatomy .part.a { background: #E8F7FC; border: 2px solid var(--primary); }
+.anatomy .part.b { background: #FFF6CC; border: 2px solid #D4A800; }
+.anatomy .cols { gap: 5mm; font-size: .92em; }
+.student #contents .toc a { padding: 1.95mm 0; }
+.quiz-master #contents .toc a { padding: .55mm 0; }

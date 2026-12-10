@@ -1,0 +1,25 @@
+/* <App> theme for the user manuals. Fill every value from the app's own code and note where it came from
+   (e.g. "most-used colour in templates/**.html, 43 uses"). base.css lists every token with its default. */
+
+/* The app's fonts: woff2 files in src/fonts/ (licence permitting), or system fonts the app uses. */
+/* @font-face { font-family: 'AppFont'; font-weight: 400; src: url('fonts/AppFont-400.woff2') format('woff2'); } */
+
+:root {
+  --bg: #F7F9FB;          /* body background */
+  --surface: #FFFFFF;
+  --primary: #2F6FDF;     /* brand / primary button colour */
+  --primary-soft: #DCE7FB;/* header or nav bar colour */
+  --primary-text: #2457B5;
+  --text: #1E2733;  --ink: #101822;  --rule: #2F6FDF;  --line: #C9D2DC;
+  --chip-bg: #EEF2F7;  --accent: #FFC83D;  --accent-ink: #000;  --danger: #E5484D;  --nav-ink: #101822;
+  --font-display: system-ui, sans-serif;  /* logo / heading font */
+  --font-body: system-ui, sans-serif;
+  --font-ui: system-ui, sans-serif;
+  --radius: 14px;  --radius-sm: 8px;
+  --border-strong: 2px solid #1E2733;  --figure-border: 3px solid #2F6FDF;
+  --nav-border: 0;  --nav-shadow: 0 2px 6px rgba(0,0,0,.08);  --shadow: 2px 2px 5px rgba(0,0,0,.12);
+  /* Turn flourishes on only if the app has them: */
+  /* --h1-shadow: 2px 2px 5px rgba(0,0,0,.25); --h2-bg: rgba(255,255,255,.75); --h2-pad: .8mm 3.5mm; */
+  /* --h2-style: italic; --chip-style: italic; --chip-transform: uppercase; */
+}
+/* App-specific overrides or extra components go below. */

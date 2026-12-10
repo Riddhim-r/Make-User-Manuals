@@ -1,0 +1,35 @@
+{
+  "codebase": "C:/path/to/Quizles",
+  "brand": "Quizles",
+  "logo": null,
+  "prepared_by": "Riddhim Rathor",
+  "version": "1.0",
+  "date": "December 2026",
+  "app_version": "Quizles V1",
+  "manuals": [
+    {
+      "slug": "student",
+      "template": "student.html.j2",
+      "title": "Quizles User Manual: Student",
+      "subject": "How to register, take quizzes and track your scores in Quizles",
+      "keywords": [
+        "Quizles",
+        "user manual",
+        "student"
+      ],
+      "publish": "C:/path/to/Quizles/manuals/user-manual-student.pdf"
+    },
+    {
+      "slug": "quiz-master",
+      "template": "quiz-master.html.j2",
+      "title": "Quizles User Manual: Quiz Master",
+      "subject": "How to manage branches, subjects, chapters, quizzes, questions and users in Quizles",
+      "keywords": [
+        "Quizles",
+        "user manual",
+        "quiz master"
+      ],
+      "publish": "C:/path/to/Quizles/manuals/user-manual-quiz-master.pdf"
+    }
+  ]
+}

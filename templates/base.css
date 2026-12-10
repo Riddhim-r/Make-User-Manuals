@@ -1,0 +1,179 @@
+/* make-user-manuals: base stylesheet for every manual.
+   Structure and components live here; the LOOK lives in the project's theme.css,
+   which overrides the tokens below with values taken from the app's own code
+   (colours, fonts, radii, borders, shadows). Never hard-code an app's colour here. */
+
+:root {
+  /* colours */
+  --bg: #F7F9FB;            /* page background (app's body background) */
+  --surface: #FFFFFF;       /* cards, tables, screenshot frames */
+  --primary: #2F6FDF;       /* links, accents, step numbers (app's primary/brand colour) */
+  --primary-soft: #DCE7FB;  /* nav bar, table headers (app's header/nav colour) */
+  --primary-text: #2457B5;  /* h2 colour */
+  --text: #1E2733;          /* body text */
+  --ink: #101822;           /* headings, strong */
+  --rule: #2F6FDF;          /* h1 underline */
+  --line: #C9D2DC;          /* footer line, dotted leaders */
+  --chip-bg: #EEF2F7;       /* chips / nav buttons (app's secondary button) */
+  --accent: #FFC83D;        /* call-to-action (app's primary button) */
+  --accent-ink: #000000;
+  --danger: #E5484D;
+  --nav-ink: #101822;
+  /* callouts */
+  --tip-bg: #EAF2FF;  --tip-border: var(--primary); --tip-ink: var(--primary);
+  --good-bg: #FFF6CC; --good-border: #D4A800;       --good-ink: #8A6D00;
+  --warn-bg: #FFE9E9; --warn-border: var(--danger); --warn-ink: #C62828;
+  /* type */
+  --font-display: system-ui, sans-serif;   /* app's logo/heading font */
+  --font-body: system-ui, sans-serif;      /* app's body font */
+  --font-ui: system-ui, sans-serif;        /* app's button/label font */
+  --font-symbols: 'Noto Color Emoji', 'Noto Sans CJK JP', 'DejaVu Sans', sans-serif;
+  /* shape */
+  --radius: 14px; --radius-sm: 8px;
+  --border-strong: 2px solid var(--text);
+  --figure-border: 3px solid var(--primary);
+  --nav-border: 0; --nav-shadow: 0 2px 6px rgba(0,0,0,.08);
+  --shadow: 2px 2px 5px rgba(0,0,0,.12);
+  /* flourishes (off by default; themes turn them on to match the app) */
+  --h1-shadow: none; --h1-weight: 700;
+  --h2-bg: transparent; --h2-shadow: none; --h2-style: normal; --h2-pad: 0;
+  --chip-style: normal; --chip-transform: none;
+}
+
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--font-body), var(--font-symbols); font-size: 9.6pt; line-height: 1.5; color: var(--text);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: var(--primary); text-decoration: none; }
+a.ul { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+p { margin: 0 0 2.2mm; }
+strong { color: var(--ink); font-weight: 600; }
+code, kbd { font-family: var(--font-ui); font-weight: 600; font-size: .92em; background: var(--surface);
+  border: 1.5px solid var(--primary); border-radius: 6px; padding: 0 1.5mm; color: var(--primary); }
+.k { font-family: var(--font-symbols); }   /* emoji, kaomoji and other symbols */
+
+/* ---------- page frame: every page is a fixed A4 sheet ---------- */
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--bg);
+  page-break-after: always; break-after: page; padding: 27mm 14mm 16mm; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.nav { position: absolute; top: 7mm; left: 10mm; right: 10mm; height: 13mm; background: var(--primary-soft);
+  border: var(--nav-border); box-shadow: var(--nav-shadow); border-radius: var(--nav-radius, 0);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 4mm; }
+.nav .brand { font-family: var(--font-display); font-size: 16pt; color: var(--nav-ink); line-height: 1; }
+.nav .brand img { height: 8mm; display: block; }
+.nav .where { font-family: var(--font-body); font-weight: 600; font-style: var(--h2-style); font-size: 9pt; color: var(--nav-ink);
+  max-width: 70mm; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav .links { display: flex; gap: 2mm; }
+.nav .links a, .chip { font-family: var(--font-ui); font-style: var(--chip-style); text-transform: var(--chip-transform); font-weight: 700;
+  font-size: 7pt; color: var(--primary); background: var(--chip-bg); border: 2px solid var(--primary); border-radius: var(--radius-sm);
+  padding: 1mm 2.4mm; box-shadow: var(--shadow); }
+.foot { position: absolute; bottom: 6mm; left: 14mm; right: 14mm; display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-ui); font-size: 7pt; color: var(--primary); border-top: 1.5px solid var(--line); padding-top: 1.8mm; }
+.foot .pg { font-family: var(--font-display); font-size: 11pt; color: var(--ink); }
+
+/* ---------- headings (h1 = chapter, h2 = section, h3 = sub-section; they become the PDF bookmarks) ---------- */
+h1 { font-family: var(--font-display); font-weight: var(--h1-weight); font-size: 24pt; line-height: 1.1; color: var(--ink);
+  text-shadow: var(--h1-shadow); border-bottom: 3px solid var(--rule); padding-bottom: 2mm; margin: 0 0 4mm; }
+h1 .num { color: var(--primary); }
+h2 { font-family: var(--font-body); font-style: var(--h2-style); font-weight: 600; font-size: 12.5pt; color: var(--primary-text);
+  background: var(--h2-bg); display: inline-block; padding: var(--h2-pad); border-radius: var(--radius-sm); box-shadow: var(--h2-shadow); margin: 3mm 0; }
+h3, .h3 { font-family: var(--font-ui); font-weight: 700; font-size: 10pt; color: var(--primary); margin: 3mm 0 1.5mm; }
+.lead { font-size: 10.5pt; color: var(--ink); }
+
+/* ---------- layout ---------- */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.cols.wide-left { grid-template-columns: 1.35fr 1fr; }
+.cols.wide-right { grid-template-columns: 1fr 1.35fr; }
+.card { background: var(--surface); border: var(--border-strong); border-radius: var(--radius); padding: 4mm 5mm; box-shadow: var(--shadow); }
+.mt { margin-top: 4mm; }
+
+/* ---------- annotated screenshots: numbers only, no circles ---------- */
+figure { margin: 0 0 3mm; }
+.shot { position: relative; border: var(--figure-border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--surface); }
+.shot img { display: block; width: 100%; }
+.marker { position: absolute; transform: translate(-100%, -50%); margin-left: -0.6mm; color: var(--ink); font-family: var(--font-ui);
+  font-weight: 700; font-size: 8.5pt; line-height: 1; text-shadow: 0 0 1.5px #fff, 0 0 1.5px #fff, 0 0 2.5px #fff, 0 0 3px #fff; }
+figcaption { font-family: var(--font-ui); font-style: italic; font-size: 7.5pt; color: var(--primary); margin-top: 1.2mm; }
+ol.legend { list-style: none; margin: 0; padding: 0; }
+ol.legend li { display: grid; grid-template-columns: 5mm 1fr; gap: 1.5mm; margin-bottom: 1.6mm; align-items: start; }
+ol.legend .n { font-family: var(--font-ui); font-weight: 700; font-size: 9.5pt; color: var(--primary); line-height: 1.45; text-align: right; padding-right: 1mm; }
+ol.legend b { font-family: var(--font-ui); font-weight: 700; color: var(--ink); }
+ol.legend.two { columns: 2; column-gap: 7mm; }
+ol.legend.two li { break-inside: avoid; }
+
+/* ---------- steps ---------- */
+ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0 0 2mm; }
+ol.steps > li { counter-increment: s; position: relative; padding-left: 9mm; margin-bottom: 2mm; min-height: 6mm; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: -.3mm; width: 6.4mm; height: 6.4mm; border-radius: 50%;
+  background: var(--primary); color: #fff; font-family: var(--font-ui); font-weight: 700; font-size: 8pt; display: flex; align-items: center; justify-content: center; }
+
+/* ---------- callouts ---------- */
+.callout { border-radius: var(--radius-sm); padding: 2.6mm 4mm; margin: 2.5mm 0; border: 2px solid; font-size: .94em; }
+.callout .t { font-family: var(--font-ui); font-weight: 700; font-style: italic; text-transform: uppercase; font-size: 7.5pt; display: block; margin-bottom: .6mm; }
+.callout p:last-child { margin-bottom: 0; }
+.callout.tip  { background: var(--tip-bg);  border-color: var(--tip-border); }  .callout.tip .t  { color: var(--tip-ink); }
+.callout.good { background: var(--good-bg); border-color: var(--good-border); } .callout.good .t { color: var(--good-ink); }
+.callout.warn { background: var(--warn-bg); border-color: var(--warn-border); } .callout.warn .t { color: var(--warn-ink); }
+.callout.role { background: var(--surface); border-color: var(--primary); border-style: dashed; }  /* merged-role differences */
+.callout.role .t { color: var(--primary); }
+
+/* ---------- tables ---------- */
+table.t { width: 100%; border-collapse: collapse; font-size: .9em; background: var(--surface); border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow); }
+table.t th { background: var(--primary-soft); color: var(--nav-ink); font-family: var(--font-ui); font-weight: 700; text-align: left; padding: 1.6mm 2.4mm; border-bottom: 2px solid var(--text); }
+table.t td { padding: 1.5mm 2.4mm; border-bottom: 1px solid #ddd; vertical-align: top; }
+table.t tr:last-child td { border-bottom: 0; }
+
+/* ---------- contents / task index ---------- */
+.toc a { display: flex; align-items: baseline; gap: 2mm; color: var(--text); padding: var(--toc-pad, .9mm) 0; }
+.toc a .dots { flex: 1; border-bottom: 1.5px dotted var(--line); transform: translateY(-1mm); }
+.toc a .p { font-family: var(--font-display); color: var(--primary); font-size: 11pt; }
+.toc .ch { font-family: var(--font-ui); font-weight: 700; color: var(--ink); font-size: 10pt; margin-top: 1.4mm; }
+.toc .sec { padding-left: 6mm; font-size: 9pt; }
+.tasks a { display: block; background: var(--chip-bg); border: 2px solid var(--primary); border-radius: var(--radius-sm); padding: 1.8mm 3mm; margin-bottom: 2mm;
+  color: var(--primary); font-family: var(--font-ui); font-weight: 700; font-style: var(--chip-style); font-size: 8.6pt; box-shadow: var(--shadow); }
+.tasks a .p { float: right; font-family: var(--font-display); font-style: normal; color: var(--ink); }
+
+/* ---------- checklist (build.py adds real, fillable checkboxes on top of these boxes) ---------- */
+.checklist { list-style: none; padding: 0; margin: 0; }
+.checklist li { display: grid; grid-template-columns: 7mm 1fr; align-items: start; margin-bottom: 1.8mm; }
+.pdf-check { width: 4.6mm; height: 4.6mm; border: 2px solid var(--primary); border-radius: 3px; background: #fff; margin-top: .4mm; display: inline-block; }
+
+/* ---------- small components ---------- */
+.see { font-family: var(--font-ui); font-size: 8pt; font-style: italic; color: var(--primary); margin-top: 1.5mm; }
+.see a { font-weight: 700; }
+dl.gloss { margin: 0; }
+dl.gloss dt { font-family: var(--font-ui); font-weight: 700; color: var(--ink); margin-top: 1.8mm; }
+dl.gloss dd { margin: 0; }
+.journey { display: grid; grid-template-columns: repeat(var(--journey-n, 6), 1fr); gap: 2.5mm; }
+.journey a { background: var(--surface); border: 2px solid var(--primary); border-radius: var(--radius); padding: 2.5mm 2mm; text-align: center;
+  box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .6mm; color: var(--text); }
+.journey .ji { font-family: var(--font-display); font-size: 16pt; color: var(--primary); line-height: 1; }
+.journey b { font-family: var(--font-ui); font-size: 8.5pt; color: var(--ink); }
+.journey span:last-child { font-size: 7.5pt; color: var(--primary); }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.tiles.three { grid-template-columns: repeat(3, 1fr); }
+.tile { background: var(--surface); border: var(--border-strong); border-radius: var(--radius); padding: 3mm; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: .8mm; font-size: .9em; }
+.tile .ic { font-size: 15pt; line-height: 1; font-family: var(--font-symbols); }
+.tile b { font-family: var(--font-ui); color: var(--ink); }
+
+/* ---------- covers ---------- */
+.cover { padding: 0; display: flex; flex-direction: column; }
+.cover .band { background: var(--primary-soft); border-bottom: var(--nav-border); height: 18mm; }
+.cover .inner { flex: 1; padding: 30mm 18mm 0; text-align: center; }
+.cover .word { font-family: var(--font-display); font-size: 64pt; line-height: 1; color: var(--ink); margin: 0 0 4mm; }
+.cover .word img { max-height: 40mm; max-width: 140mm; }
+.cover .title { font-family: var(--font-body); font-weight: 700; font-size: 22pt; color: var(--text); }
+.cover .role { display: inline-block; margin-top: 7mm; font-family: var(--font-ui); font-weight: 700; font-style: var(--chip-style); text-transform: var(--chip-transform);
+  font-size: 15pt; color: var(--primary); background: var(--chip-bg); border: 3px solid var(--primary); border-radius: var(--radius); padding: 3mm 10mm; box-shadow: var(--shadow); }
+.cover .tag { font-family: var(--font-body); font-style: var(--h2-style); font-weight: 600; font-size: 12pt; color: var(--primary-text); margin-top: 12mm; }
+.cover .k { font-size: 20pt; margin-top: 4mm; color: var(--ink); }
+.cover .start { display: inline-block; margin-top: 10mm; background: var(--accent); color: var(--accent-ink); border-radius: var(--radius-sm);
+  padding: 2.2mm 8mm; font-family: var(--font-ui); font-weight: 700; font-size: 11pt; }
+.cover .chips { margin-top: 16mm; display: flex; flex-wrap: wrap; justify-content: center; gap: 3mm; }
+.cover .chips .chip { font-size: 8.5pt; padding: 1.6mm 3.5mm; }
+.cover .meta { margin: 0 18mm 14mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; font-size: 8.6pt;
+  background: var(--surface); border: var(--border-strong); border-radius: var(--radius); padding: 4mm 6mm; }
+.cover .meta b { font-family: var(--font-ui); color: var(--primary); display: block; font-size: 7pt; text-transform: uppercase; letter-spacing: .04em; }
+.back-cover .inner { padding-top: 70mm; }
